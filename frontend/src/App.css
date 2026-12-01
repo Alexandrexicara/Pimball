@@ -580,6 +580,3 @@ html, body, #root { min-height: 100%; margin: 0; }
     .mobile-btn { pointer-events: auto; width: 52px; height: 52px; }
     .mobile-btn.launch-btn { width: 78px; height: 48px; }
 }
-@media (max-height: 560px) and (max-width: 900px) and (orientation: landscape) {
-    .mobile-controls { display: none; }
-}
