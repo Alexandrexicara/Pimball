@@ -1216,10 +1216,11 @@ export default function Pinball() {
     };
 
     const toggleFullscreen = () => {
-        if (!document.fullscreenElement) {
-            document.querySelector(".pinball-shell")?.requestFullscreen?.().catch(() => {});
-        } else {
-            document.exitFullscreen?.().catch(() => {});
+        const shell = document.querySelector(".pinball-shell");
+        if (!document.fullscreenElement && shell?.requestFullscreen) {
+            shell.requestFullscreen().catch(() => {});
+        } else if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
         }
     };
 
