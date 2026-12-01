@@ -523,7 +523,7 @@ html, body, #root { min-height: 100%; margin: 0; }
     }
     .side-panel.left .arcade-title,
     .side-panel.left .arcade-sub,
-    .side-panel.left .hud-card:nth-of-type(n + 4) { display: none; }
+    .side-panel.left .hud-card:nth-of-type(n + 5) { display: none; }
     .side-panel.left .hud-card {
         min-width: 0; padding: 5px 8px; border-width: 1px;
         box-shadow: 0 0 8px rgba(255,47,191,.25);
