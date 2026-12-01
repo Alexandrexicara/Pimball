@@ -490,3 +490,96 @@
         padding: 12px;
     }
 }
+
+/* Scale the rendered playfield without changing the original 480x760 physics. */
+html, body, #root { min-height: 100%; margin: 0; }
+.App { min-height: 100dvh; }
+
+.fullscreen-toggle {
+    position: absolute; top: 20px; left: 20px; z-index: 5;
+    padding: 7px 10px; border: 1px solid rgba(255,214,0,.7);
+    border-radius: 4px; background: rgba(3,0,20,.82); color: #ffd600;
+    font: 8px "Press Start 2P", monospace; cursor: pointer;
+}
+.pinball-shell:fullscreen {
+    width: 100%; height: 100%; min-height: 100dvh;
+    box-sizing: border-box; overflow: auto;
+}
+
+@media (max-width: 900px) {
+    .pinball-shell {
+        box-sizing: border-box; width: 100%; height: 100dvh; min-height: 100dvh;
+        overflow: hidden; padding: max(8px, env(safe-area-inset-top)) 8px calc(96px + env(safe-area-inset-bottom));
+        align-items: center;
+    }
+    .pinball-cabinet {
+        width: 100%; height: 100%; min-height: 0; display: flex;
+        flex-direction: column; justify-content: center; align-items: center; gap: 7px;
+    }
+    .side-panel.left {
+        order: 0; width: 100%; min-width: 0; flex: 0 0 auto;
+        display: flex; flex-direction: row; flex-wrap: nowrap;
+        align-items: center; justify-content: center; gap: 7px; text-align: center;
+    }
+    .side-panel.left .arcade-title,
+    .side-panel.left .arcade-sub,
+    .side-panel.left .hud-card:nth-of-type(n + 4) { display: none; }
+    .side-panel.left .hud-card {
+        min-width: 0; padding: 5px 8px; border-width: 1px;
+        box-shadow: 0 0 8px rgba(255,47,191,.25);
+    }
+    .side-panel.left .hud-label { margin: 0 0 3px; font-size: 7px; letter-spacing: 1px; }
+    .side-panel.left .hud-value { font-size: clamp(10px, 3vw, 16px); line-height: 1.2; }
+    .side-panel.right { display: none; }
+    .table-wrap {
+        order: 1; box-sizing: border-box; flex: 0 1 auto; width: max-content;
+        max-width: calc(100vw - 16px); max-height: 100%; padding: 7px;
+        border-width: 2px; border-radius: 15px; display: flex;
+        align-items: center; justify-content: center;
+    }
+    .pinball-canvas {
+        width: min(calc(100vw - 34px), calc((100dvh - 160px) * .63158));
+        height: auto; max-height: calc(100dvh - 160px); max-width: 100%;
+        aspect-ratio: 480 / 760; object-fit: contain;
+    }
+    .marquee { top: -13px; padding: 3px 8px; font-size: 7px; letter-spacing: 1px; }
+    .overlay { inset: 7px; padding: 12px; gap: 10px; }
+    .overlay-title { font-size: clamp(16px, 5vw, 25px); letter-spacing: 2px; }
+    .overlay-title.small { font-size: 17px; }
+    .overlay-sub { font-size: 18px; }
+    .arcade-btn { padding: 11px 16px; font-size: 10px; }
+    .sound-toggle, .fullscreen-toggle { top: 8px; padding: 6px 7px; font-size: 6px; }
+    .sound-toggle { right: 8px; }
+    .fullscreen-toggle { left: 8px; }
+    .mobile-controls {
+        position: fixed; left: 0; right: 0; bottom: max(8px, env(safe-area-inset-bottom));
+        width: 100%; transform: none; justify-content: center; align-items: center;
+        gap: clamp(8px, 4vw, 18px); padding: 0 10px; box-sizing: border-box;
+    }
+    .mobile-btn {
+        width: clamp(54px, 17vw, 72px); height: clamp(54px, 17vw, 72px);
+        flex: 0 1 auto; font-size: 14px; touch-action: none;
+    }
+    .mobile-btn.launch-btn {
+        width: clamp(92px, 29vw, 124px); height: clamp(54px, 17vw, 72px); font-size: 11px;
+    }
+}
+@media (max-width: 900px) and (orientation: landscape) {
+    .pinball-shell { padding: 5px 8px; }
+    .pinball-cabinet { flex-direction: row; gap: 10px; }
+    .side-panel.left { display: none; }
+    .table-wrap { max-height: calc(100dvh - 18px); }
+    .pinball-canvas {
+        width: min(calc(100vw - 150px), calc((100dvh - 38px) * .63158));
+        max-height: calc(100dvh - 38px);
+    }
+    .mobile-controls {
+        left: 8px; right: 8px; bottom: 8px; width: auto;
+        justify-content: space-between; pointer-events: none;
+    }
+    .mobile-btn { pointer-events: auto; width: 52px; height: 52px; }
+    .mobile-btn.launch-btn { width: 78px; height: 48px; }
+}
+@media (max-height: 560px) and (max-width: 900px) and (orientation: landscape) {
+    .mobile-controls { display: none; }
+}
