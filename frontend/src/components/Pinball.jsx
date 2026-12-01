@@ -1215,6 +1215,14 @@ export default function Pinball() {
         keysRef.current.launch = down;
     };
 
+    const toggleFullscreen = () => {
+        if (!document.fullscreenElement) {
+            document.querySelector(".pinball-shell")?.requestFullscreen?.().catch(() => {});
+        } else {
+            document.exitFullscreen?.().catch(() => {});
+        }
+    };
+
     return (
         <div className="pinball-shell" data-testid="pinball-shell">
             <div className="pinball-cabinet">
@@ -1369,6 +1377,14 @@ export default function Pinball() {
                         aria-label="Toggle sound"
                     >
                         {soundOn ? "♪ SOM ON" : "✕ SOM OFF"}
+                    </button>
+                    <button
+                        className="fullscreen-toggle"
+                        data-testid="fullscreen-toggle"
+                        onClick={toggleFullscreen}
+                        aria-label="Alternar tela cheia"
+                    >
+                        ⛶ TELA CHEIA
                     </button>
                 </div>
 
