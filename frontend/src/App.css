@@ -580,3 +580,42 @@ html, body, #root { min-height: 100%; margin: 0; }
     .mobile-btn { pointer-events: auto; width: 52px; height: 52px; }
     .mobile-btn.launch-btn { width: 78px; height: 48px; }
 }
+
+
+/* Reliable full-viewport mode for mobile browsers that reject Fullscreen API. */
+.pinball-shell:fullscreen,
+.pinball-shell.fullscreen-fallback {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    z-index: 99999 !important;
+}
+.pinball-shell:fullscreen .mobile-controls,
+.pinball-shell.fullscreen-fallback .mobile-controls {
+    z-index: 100002;
+}
+.pinball-shell:fullscreen .fullscreen-toggle,
+.pinball-shell.fullscreen-fallback .fullscreen-toggle {
+    z-index: 100003;
+}
+@media (max-width: 900px) {
+    .pinball-shell:fullscreen .pinball-canvas,
+    .pinball-shell.fullscreen-fallback .pinball-canvas {
+        width: min(calc(100vw - 20px), calc((100dvh - 150px) * .63158));
+        max-height: calc(100dvh - 150px);
+    }
+    .pinball-shell:fullscreen .mobile-controls,
+    .pinball-shell.fullscreen-fallback .mobile-controls {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        width: 100%;
+        z-index: 100002;
+    }
+}
