@@ -932,16 +932,35 @@ export default function Pinball() {
             }
             ctx.shadowBlur = 0;
 
-            // Launcher chute
-            ctx.fillStyle = "rgba(255, 214, 0, 0.08)";
+            // Launcher chute — brighter rails keep the ball launcher visible on phones.
+            ctx.fillStyle = "rgba(255, 214, 0, 0.20)";
             ctx.fillRect(LAUNCH_WALL_X + 2, 92, W - LAUNCH_WALL_X - 4, H - 92);
-            // Plunger visual (at bottom of chute)
-            const plungerY = H - 8 - s.plungerPower * 2;
-            ctx.fillStyle = "#ffd600";
-            ctx.shadowBlur = 10;
+            ctx.strokeStyle = "rgba(255, 214, 0, 0.95)";
+            ctx.lineWidth = 3;
+            ctx.shadowBlur = 8;
             ctx.shadowColor = "#ffd600";
-            ctx.fillRect(LAUNCH_WALL_X + 6, plungerY, LAUNCH_WIDTH - 12, 8);
+            ctx.beginPath();
+            ctx.moveTo(LAUNCH_WALL_X + 5, 110);
+            ctx.lineTo(LAUNCH_WALL_X + 5, H - 5);
+            ctx.moveTo(W - 5, 110);
+            ctx.lineTo(W - 5, H - 5);
+            ctx.stroke();
             ctx.shadowBlur = 0;
+
+            // Large visible plunger plate and stem at the bottom of the launcher.
+            const plungerY = H - 30 - s.plungerPower * 2;
+            ctx.fillStyle = "#ffd600";
+            ctx.shadowBlur = 14;
+            ctx.shadowColor = "#ffd600";
+            ctx.fillRect(LAUNCH_WALL_X + 11, plungerY, LAUNCH_WIDTH - 22, 20);
+            ctx.fillStyle = "#fff4a3";
+            ctx.fillRect(LAUNCH_WALL_X + 14, plungerY + 3, LAUNCH_WIDTH - 28, 4);
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = "#ffd600";
+            ctx.font = "bold 8px 'Press Start 2P', monospace";
+            ctx.textAlign = "center";
+            ctx.fillText("PUXE", LAUNCH_WALL_X + LAUNCH_WIDTH / 2, H - 42);
+
             // Plunger power bar
             if (s.plungerPower > 0) {
                 ctx.fillStyle = "#ffd600";
@@ -1215,13 +1234,29 @@ export default function Pinball() {
         keysRef.current.launch = down;
     };
 
-    const toggleFullscreen = () => {
+    const toggleFullscreen = async () => {
         const shell = document.querySelector(".pinball-shell");
-        if (!document.fullscreenElement && shell?.requestFullscreen) {
-            shell.requestFullscreen().catch(() => {});
-        } else if (document.fullscreenElement && document.exitFullscreen) {
-            document.exitFullscreen().catch(() => {});
+        if (!shell) return;
+
+        const fallbackActive = shell.classList.contains("fullscreen-fallback");
+        if (document.fullscreenElement || fallbackActive) {
+            shell.classList.remove("fullscreen-fallback");
+            if (document.fullscreenElement && document.exitFullscreen) {
+                try { await document.exitFullscreen(); } catch (error) {}
+            }
+            return;
         }
+
+        const request = shell.requestFullscreen || shell.webkitRequestFullscreen;
+        if (request) {
+            try {
+                await request.call(shell);
+                return;
+            } catch (error) {
+                // Use the CSS full-viewport mode when the browser blocks Fullscreen API.
+            }
+        }
+        shell.classList.add("fullscreen-fallback");
     };
 
     return (
